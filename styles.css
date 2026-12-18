@@ -178,6 +178,11 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .human-photo-treatment img { object-position: 76% center; }
 .human-photo-between img { object-position: center 38%; }
 .human-photo-consult img { object-position: center 38%; }
+.patient-photo-strip { padding-block: 28px 42px; }
+.patient-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.patient-photo-grid figure { aspect-ratio: 1.25; margin: 0; overflow: hidden; background: #d7cbc3; }
+.patient-photo-grid img { width: 100%; height: 100%; object-fit: cover; }
+.patient-photo-caption { margin: 11px 0 0; color: var(--body); font-size: 12px; font-weight: 650; line-height: 1.5; text-align: center; }
 .infusion-note { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px 36px; margin-top: 30px; padding: 19px 22px; border-left: 3px solid var(--accent-dark); background: var(--paper); }
 .infusion-note h3 { margin: 0 0 5px; font-family: var(--display); font-size: 20px; font-weight: 400; }
 .infusion-note p { max-width: 850px; margin: 0; color: var(--body); font-size: 13px; line-height: 1.7; }
@@ -435,6 +440,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
   .hero-visual figcaption { bottom: 18px; left: 18px; }
   .challenge { padding-block: 67px 73px; }
   .challenge-grid { grid-template-columns: 1fr; gap: 24px; }
+  .patient-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .challenge h1, .challenge h2, .approach h1, .approach h2, .build-heading h2, .studio-heading h2, .dashboard-intro h1, .dashboard-intro h2, .workflow h2, .evidence-heading h1, .business-heading h1, .roadmap h2 { font-size: clamp(42px, 10.4vw, 56px); }
   .challenge-copy { padding-left: 17px; font-size: 15px; }
   .pitch-snapshot { padding-block: 55px 60px; }
@@ -606,55 +612,43 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
   letter-spacing: .04em;
 }
 
-/* Pitch: customer, market context, alternatives and pricing. */
+/* Pitch */
 .market-section {
   margin-top: 42px;
   padding-top: 34px;
   border-top: 1px solid rgba(114,214,198,.26);
 }
-.market-heading h2 {
+.market-heading h2,
+.target-customers h2,
+.cost-breakdown h2,
+.future-vision h2 {
   margin: 0 0 18px;
   font-size: clamp(28px, 3vw, 38px);
   font-weight: 500;
 }
-.market-grid {
+.pitch-differentiators {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-.market-card {
+.pitch-differentiators article {
   min-width: 0;
   padding: 18px;
   border: 1px solid rgba(114,214,198,.28);
   background: rgba(52,42,59,.68);
 }
-.market-card > span {
-  color: var(--accent);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .11em;
-}
-.market-card h3 {
+.pitch-differentiators h3 {
   margin: 10px 0 8px;
   font-family: var(--display);
   font-size: 21px;
   font-weight: 500;
   line-height: 1.25;
 }
-.market-card p {
+.pitch-differentiators p {
   margin: 0;
   color: #d5c9cd;
   font-size: 12px;
   line-height: 1.7;
-}
-.market-card a {
-  display: inline-block;
-  margin-top: 12px;
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 750;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 .market-sizing-note {
   margin: 12px 0 0;
@@ -662,52 +656,122 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
   font-size: 11px;
   line-height: 1.65;
 }
-.pricing-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: clamp(24px, 5vw, 70px);
+.target-customers {
   margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(114,214,198,.26);
+}
+.target-customers h2 { margin-bottom: 14px; }
+.target-customers > p {
+  margin: 0 0 12px;
+  color: #d5c9cd;
+  font-size: 13px;
+}
+.target-customers ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.target-customers li {
+  border: 1px solid rgba(114,214,198,.28);
+  color: #f3e9e9;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: center;
+}
+.target-customers li figure {
+  aspect-ratio: 1.3;
+  overflow: hidden;
+  background: #342a3b;
+}
+.target-customers li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.target-customers li:hover img { transform: scale(1.035); }
+.target-customers li span {
+  display: block;
+  min-height: 48px;
+  padding: 12px 8px;
+}
+.cost-breakdown {
+  margin-top: 36px;
   padding: 24px;
   border: 1px solid rgba(114,214,198,.34);
   background: rgba(52,42,59,.76);
 }
-.pricing-section h2 {
-  margin: 0 0 10px;
-  font-family: var(--display);
-  font-size: clamp(25px, 3vw, 34px);
-  font-weight: 400;
-  line-height: 1.2;
-}
-.pricing-section p {
+.cost-breakdown-heading { margin-bottom: 18px; }
+.cost-breakdown-heading h2 { margin-bottom: 8px; }
+.cost-breakdown-heading > p:last-child {
   margin: 0;
   color: #d5c9cd;
   font-size: 13px;
   line-height: 1.7;
 }
-.pricing-section strong {
+.cost-table-wrap { overflow-x: auto; }
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #f3e9e9;
+  font-size: 13px;
+  text-align: left;
+}
+.cost-table th,
+.cost-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,253,249,.15);
+}
+.cost-table thead th {
   color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+}
+.cost-table td:nth-child(1),
+.cost-table td:nth-child(3) { text-align: center; }
+.cost-table td:last-child,
+.cost-table th:last-child { white-space: nowrap; text-align: right; }
+.cost-table tfoot th,
+.cost-table tfoot td {
+  padding-top: 14px;
+  border-bottom: 0;
+  color: var(--accent);
+  font-weight: 750;
+}
+.cost-disclaimer {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #1b1622;
+}
+.cost-disclaimer strong {
+  color: var(--accent);
+  font-size: 12px;
+}
+.cost-disclaimer p {
+  margin: 0;
+  color: #d5c9cd;
+  font-size: 11px;
+  line-height: 1.65;
 }
 .future-vision {
   margin-top: 42px;
   padding: 30px 0 8px;
   border-top: 1px solid rgba(114,214,198,.26);
 }
-.future-vision h2 {
-  max-width: 780px;
-  margin: 0 0 12px;
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.05;
-}
-.future-vision h2 em {
-  color: var(--accent);
-}
-.future-vision > p:last-child {
-  max-width: 820px;
+.future-vision h2 { margin-bottom: 14px; }
+.future-scope-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
   margin: 0;
+  padding-left: 20px;
   color: #d5c9cd;
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 /* Problem page: make the personal scenario and evidence easy to scan. */
@@ -755,13 +819,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
     height: auto;
     aspect-ratio: 16 / 9;
   }
-  .market-grid {
-    grid-template-columns: 1fr;
-  }
-  .pricing-section {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
+  .target-customers ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
@@ -776,17 +834,14 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
     margin-top: 32px;
     padding-top: 27px;
   }
-  .market-grid {
-    gap: 9px;
-  }
-  .market-card {
-    padding: 16px;
-  }
-  .pricing-section {
-    gap: 16px;
-    margin-top: 27px;
-    padding: 17px 14px;
-  }
+  .pitch-differentiators { grid-template-columns: 1fr; gap: 9px; }
+  .target-customers { margin-top: 27px; padding-top: 22px; }
+  .target-customers ul { gap: 8px; }
+  .target-customers li { font-size: 12px; }
+  .cost-breakdown { margin-top: 27px; padding: 17px 14px; }
+  .cost-table { min-width: 570px; font-size: 12px; }
+  .cost-table th, .cost-table td { padding: 9px 8px; }
+  .future-scope-list { grid-template-columns: 1fr; gap: 8px; }
   .future-vision {
     margin-top: 32px;
     padding-top: 27px;
@@ -975,7 +1030,7 @@ body { padding-left: 0; }
 /* Compact shared layout spacing */
 .challenge { padding-block: 42px; }
 .pitch-snapshot { padding-block: 44px; }
-.evidence { padding-block: 48px; }
+.evidence { padding: 108px 0 48px; }
 .home-close { padding-block: 44px; }
 .purpose-section { padding-block: 48px; }
 .innovation-model { padding-block: 48px; }
@@ -1030,4 +1085,5 @@ body { padding-left: 0; }
   .human-story { padding-bottom: 28px; }
   .human-story-visuals { height: 320px; }
   .related-project { margin-top: 14px; }
+  .evidence { padding-block: 48px; }
 }
