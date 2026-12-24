@@ -266,7 +266,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .workflow-steps p, .roadmap-grid p { max-width: 270px; margin: 0; color: var(--body); font-size: 14px; line-height: 1.7; }
 
 .evidence { display: flex; flex: 1; align-items: center; padding-block: 82px 86px; background: #eee7e2; }
-.evidence-layout { display: grid; grid-template-columns: 1.45fr .68fr; gap: 16px; }
+.evidence-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .metric-board { padding: 22px 25px 18px; border: 1px solid #e1d7d0; background: var(--white); }
 .metric-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; padding-bottom: 14px; border-bottom: 1px solid #e9dfd9; }
 .metric-header strong { font-family: var(--display); font-size: 21px; font-weight: 400; }
